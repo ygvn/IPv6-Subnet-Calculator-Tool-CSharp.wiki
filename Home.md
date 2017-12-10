@@ -13,7 +13,7 @@ We are in the transition phase from IPv4 to IPv6 addressing structure, and I bel
  I will be continuously developing the software, so please don't hesitate to comment/inform for any bugs or new feature suggestions.
 
 # 1. How does '/' (slash or prefix-length notation) works with IPv6?
-The '/' indicates the bits which are fixed for your subnetwork. Fixed means that you do not have any control on these bits, you must not change them ( I like to call them **"don't touch only watch bits"**). IPv6 address is 128 bits long and your network/organization is assigned "128 minus /prefix-lengthValue" and these are the bits given under your control. You can do your subnetting with these bits and assign addresses to your computer/car/mobile/etc.
+The '/' indicates the bits which are fixed for your subnetwork. Fixed means that you do not have any control on these bits, you must not change them ( I like to call them **"don't touch only watch bits"**). IPv6 address is 128 bits long and your network/organization is assigned "128 minus /prefix-lengthValue" and these are the bits given to your control. You can do your subnetting with these bits and assign addresses to your computer/car/mobile/etc.
 
  For example, assume that the prefix `'2001:db8:1234::/48'` is assigned to your network by your service provider (or by [RIPE](http://www.ripe.net), [ARIN](http://www.arin.net), etc). In this case, /48 indicates that starting from the left-most bit up to and including the 48th bit, these bits are fixed and must not be changed (**don't touch only watch**). And the rest of the bits which have the length of `128 - 48 = 80bits` are given to your control.
 
@@ -49,8 +49,8 @@ Finding End Address is to 'OR' your address with the inverted (NOT) mask which i
 
  As a result, for the subnet-prefix `'2001:db8:1234::/48'` we have the range or interval of our subnet:
 
- IPv6 Starting Address of subnet > `2001:db8:1234:0:0:0:0:0 (or compressing zeros 2001:db8:1234:: )`  
- IPv6 End Address of subnet      > `2001:db8:1234:ffff:ffff:ffff:ffff:ffff`
+ IPv6 Star Address of subnet > `2001:db8:1234:0:0:0:0:0 (compressed> 2001:db8:1234::)`  
+ IPv6 End Address of subnet  > `2001:db8:1234:ffff:ffff:ffff:ffff:ffff`
 
  Also remember that we don't have broadcast mechanism in IPv6, so we don't have broadcast address.
 
@@ -68,46 +68,46 @@ As we know, our first prefix-length indicates our fixed bits and we can borrow b
 
  Let's borrow 2 bits, which are 49th. and 50th. :  
 
- 0010 0000 0000 0001 : 0000 1101 1011 1000 : 0001 0010 0011 0100 : **_00_**00 0000 ... (all the rest zeros)
+ 0010 0000 0000 0001 : 0000 1101 1011 1000 : 0001 0010 0011 0100 : **00**00 0000 ... (all the rest zeros)
 
 
  By borrowing 2 bits, we can have 2^2=4 unique subnets, which are:   
-> `1. 0010 0000 0000 0001 : 0000 1101 1011 1000 : 0001 0010 0011 0100 : `_00_`00 0000 ... (all the rest zeros)`   
-> `2. 0010 0000 0000 0001 : 0000 1101 1011 1000 : 0001 0010 0011 0100 : `**01**`00 0000 ... (all the rest zeros)`   
-> `3. 0010 0000 0000 0001 : 0000 1101 1011 1000 : 0001 0010 0011 0100 : `**10**`00 0000 ... (all the rest zeros)`   
-> `4. 0010 0000 0000 0001 : 0000 1101 1011 1000 : 0001 0010 0011 0100 : `**11**`00 0000 ... (all the rest zeros)`   
+> `1. 0010 0000 0000 0001 : 0000 1101 1011 1000 : 0001 0010 0011 0100 : `00`00 0000 ...(the rest zeros)`   
+> `2. 0010 0000 0000 0001 : 0000 1101 1011 1000 : 0001 0010 0011 0100 : `01`00 0000 ...(the rest zeros)`   
+> `3. 0010 0000 0000 0001 : 0000 1101 1011 1000 : 0001 0010 0011 0100 : `10`00 0000 ...(the rest zeros)`   
+> `4. 0010 0000 0000 0001 : 0000 1101 1011 1000 : 0001 0010 0011 0100 : `11`00 0000 ...(the rest zeros)`   
 
- Let's convert these numbers back into hexadecimal and see the result:   
+Let's convert these numbers back into hexadecimal and see the result:   
 > `1. 2001:db8:1234:0000::/50 (First subnet) `   
 > `2. 2001:db8:1234:4000::/50 (Second subnet)`   
 > `3. 2001:db8:1234:8000::/50 (Third subnet) `   
 > `4. 2001:db8:1234:c000::/50 (Fourth subnet)`   
 
- If you are a service provider, you can assign these subnet-prefixes to your customers one by one   
+If you are a service provider, you can assign these subnet-prefixes to your customers one by one   
 with '/50' prefix-length, e.g. `2001:db8:1234:0000::/50` for one customer, and `2001:db8:1234:4000:/50` for other, etc.   
 And now your customers should know the End of their assigned address space. At this point remember 'Finding Start and End addresses of our subnet' and perform the calculations.
 
- First of all, your customers will have mask of `'/50'` which is all 50 bits **'set'** or all 50 bits are **'ones'** giving us the mask of `'ffff:ffff:ffff:c000::'`. Now using this mask we can easily calculate the start-end addresses, i.e. the range or interval of our subnet. Let's do it one by one.
+First of all, your customers will have mask of `'/50'` which is all 50 bits **'set'** or all 50 bits are **'ones'** giving us the mask of `'ffff:ffff:ffff:c000::'`. Now using this mask we can easily calculate the start-end addresses, i.e. the range or interval of our subnet. Let's do it one by one.
 
  1st. Customer subnet Start address=   
- `(2001:db8:1234:0000:: ) & (ffff:ffff:ffff:c000:: ) = 2001:db8:1234:0000:0:0:0:0 = 2001:db8:1234::`   
+ `(2001:db8:1234:0000::) & (ffff:ffff:ffff:c000::) = 2001:db8:1234:0000:0:0:0:0 = 2001:db8:1234::`   
  1st. Customer subnet End address=   
- `(2001:db8:1234:0000:: ) | ~ (ffff:ffff:ffff:c000:: ) = 2001:db8:1234:3fff:ffff:ffff:ffff:ffff`   
+ `(2001:db8:1234:0000::) | ~(ffff:ffff:ffff:c000::) = 2001:db8:1234:3fff:ffff:ffff:ffff:ffff`   
 
  2nd. Customer subnet Start address=    
- `(2001:db8:1234:4000:: ) & (ffff:ffff:ffff:c000:: ) = 2001:db8:1234:4000:0:0:0:0 = 2001:db8:1234:4000::`   
+ `(2001:db8:1234:4000::) & (ffff:ffff:ffff:c000::) = 2001:db8:1234:4000:0:0:0:0 = 2001:db8:1234:4000::`   
  2nd. Customer subnet End address=   
- `(2001:db8:1234:4000:: ) | ~ (ffff:ffff:ffff:c000:: ) = 2001:db8:1234:7fff:ffff:ffff:ffff:ffff`   
+ `(2001:db8:1234:4000::) | ~(ffff:ffff:ffff:c000::) = 2001:db8:1234:7fff:ffff:ffff:ffff:ffff`   
 
  3rd. Customer subnet Start address=   
- `(2001:db8:1234:8000:: ) & (ffff:ffff:ffff:c000:: ) = 2001:db8:1234:8000:0:0:0:0 = 2001:db8:1234:8000::`   
- 3rd. Customer subnet End address= 
- `(2001:db8:1234:8000:: ) | ~ (ffff:ffff:ffff:c000:: ) = 2001:db8:1234:bfff:ffff:ffff:ffff:ffff`   
+ `(2001:db8:1234:8000::) & (ffff:ffff:ffff:c000::) = 2001:db8:1234:8000:0:0:0:0 = 2001:db8:1234:8000::`   
+ 3rd. Customer subnet End address=   
+ `(2001:db8:1234:8000::) | ~(ffff:ffff:ffff:c000::) = 2001:db8:1234:bfff:ffff:ffff:ffff:ffff`   
  and   
  4th. Customer subnet Start address=    
- `(2001:db8:1234:c000:: ) & (ffff:ffff:ffff:c000:: ) = 2001:db8:1234:c000:0:0:0:0 = 2001:db8:1234:c000::`   
+ `(2001:db8:1234:c000::) & (ffff:ffff:ffff:c000::) = 2001:db8:1234:c000:0:0:0:0 = 2001:db8:1234:c000::`   
  4th. Customer subnet End address=   
- `(2001:db8:1234:c000:: ) | ~ (ffff:ffff:ffff:c000:: ) = 2001:db8:1234:ffff:ffff:ffff:ffff:ffff`   
+ `(2001:db8:1234:c000::) | ~(ffff:ffff:ffff:c000::) = 2001:db8:1234:ffff:ffff:ffff:ffff:ffff`   
 
  Notice that each of the subnet-prefixes can also be used again to perform subnetting. For example 4th customer may use the subnet-prefix `'2001:db8:1234:d000::/50'` to do subnetting by borrowing bits again say from /50 to /54, according to their needs of course.
 
@@ -116,6 +116,7 @@ In order to find the starting and end address of your subnet, you only need to k
 
  `(IPv6 Address) & (/prefix-length mask) is equal to (IPv6 subnet Start address)`, and   
  `(IPv6 Address) |~(/prefix-length mask) is equal to (IPv6 subnet End address).`   
+
 
 
 # IPv6 Subnet Calculator / Subnetting with IPv6 - Part 2/2
