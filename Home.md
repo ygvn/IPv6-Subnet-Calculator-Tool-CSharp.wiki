@@ -90,22 +90,22 @@ And now your customers should know the End of their assigned address space. At t
 First of all, your customers will have mask of `'/50'` which is all 50 bits **'set'** or all 50 bits are **'ones'** giving us the mask of `'ffff:ffff:ffff:c000::'`. Now using this mask we can easily calculate the start-end addresses, i.e. the range or interval of our subnet. Let's do it one by one.
 
  1st. Customer subnet Start address=   
- `(2001:db8:1234:0000::) & (ffff:ffff:ffff:c000::) = 2001:db8:1234:0000:0:0:0:0 = 2001:db8:1234::`   
+ `(2001:db8:1234:0000::) & (ffff:ffff:ffff:c000::) = 2001:db8:1234:0000:0:0:0:0`   
  1st. Customer subnet End address=   
  `(2001:db8:1234:0000::) | ~(ffff:ffff:ffff:c000::) = 2001:db8:1234:3fff:ffff:ffff:ffff:ffff`   
 
  2nd. Customer subnet Start address=    
- `(2001:db8:1234:4000::) & (ffff:ffff:ffff:c000::) = 2001:db8:1234:4000:0:0:0:0 = 2001:db8:1234:4000::`   
+ `(2001:db8:1234:4000::) & (ffff:ffff:ffff:c000::) = 2001:db8:1234:4000:0:0:0:0`   
  2nd. Customer subnet End address=   
  `(2001:db8:1234:4000::) | ~(ffff:ffff:ffff:c000::) = 2001:db8:1234:7fff:ffff:ffff:ffff:ffff`   
 
  3rd. Customer subnet Start address=   
- `(2001:db8:1234:8000::) & (ffff:ffff:ffff:c000::) = 2001:db8:1234:8000:0:0:0:0 = 2001:db8:1234:8000::`   
+ `(2001:db8:1234:8000::) & (ffff:ffff:ffff:c000::) = 2001:db8:1234:8000:0:0:0:0`   
  3rd. Customer subnet End address=   
  `(2001:db8:1234:8000::) | ~(ffff:ffff:ffff:c000::) = 2001:db8:1234:bfff:ffff:ffff:ffff:ffff`   
  and   
  4th. Customer subnet Start address=    
- `(2001:db8:1234:c000::) & (ffff:ffff:ffff:c000::) = 2001:db8:1234:c000:0:0:0:0 = 2001:db8:1234:c000::`   
+ `(2001:db8:1234:c000::) & (ffff:ffff:ffff:c000::) = 2001:db8:1234:c000:0:0:0:0`   
  4th. Customer subnet End address=   
  `(2001:db8:1234:c000::) | ~(ffff:ffff:ffff:c000::) = 2001:db8:1234:ffff:ffff:ffff:ffff:ffff`   
 
@@ -125,9 +125,10 @@ In order to find the starting and end address of your subnet, you only need to k
 First start by checking the entered value to see either the user entered a valid IPv6 address or not. 
  For this purpose the function **_IsAddressCorrect()_** gets the entered string, and does the necessary checks on it, and returns either '**true**' or '**false**' boolean value depending on the check result.
 
- If the entered value is a valid IPv6 address, then we need to formalize the entered address into 16 Bytes hexadecimal value in order to perform our calculations on it. The function **_FormalizeAddress()_** gets a valid IPv6 address as string, inserts the necessary amount of zeros if the address is compressed, and returns a string representing 16 Bytes formal IPv6 address.
+ If the entered value is a valid IPv6 address, then we need to formalize the entered address into 16 Bytes hexadecimal value in order to perform our calculations on it.   
+The function **_FormalizeAddress()_** gets a valid IPv6 address as string, inserts the necessary amount of zeros if the address is compressed, and returns a string representing 16 Bytes formal IPv6 address.
 
- These two functions might also be combined in a general library and be converted to a DLL to validate and formalize an IPv6 address but I did not do it here. Instead I wrote them in a separate class, for the sake of keeping the functions of the application **simple and visible**.
+ These two functions might also be combined in a general library and be converted to a DLL to validate and formalize an IPv6 address but I did not do it here. Instead I wrote them in a separate class, for the sake of keeping the functions of the application **_simple and visible_**.
 
  As I try to explain in the **'Subnetting with IPv6 - Part 1/2'** above article, it is easy and obvious to find the subnet start and end addresses of a given address by using the /prefix-length value. The function **_StartEndAddresses()_** takes an IPv6 address and returns the subnet start and end addresses that the address belongs to.
 
@@ -136,12 +137,12 @@ First start by checking the entered value to see either the user entered a valid
  Very easy and simple way of achieving this is to get the end address, and increment by one which gives the start address of the adjacent subnet address. By using this start address, find the end address, then increment by one which will give the second adjacent subnet address, and so on. As you notice we are now able to move or walk through the subnet address spaces with this algorithm.
 
  An iterative procedure to obtain the adjacent subnet addresses might be:   
-**Step1.** Get the IPv6 address   
-**Step2.** Find the subnet start address   
-**Step3.** Find the subnet end address   
-**Step4.** Increment the subnet end address by one   
+**_Step1._** Get the IPv6 address   
+**_Step2._** Find the subnet start address   
+**_Step3._** Find the subnet end address   
+**_Step4._** Increment the subnet end address by one   
  The start address of the next subnet obtained.   
-**Step5.** Go to step 3 with the address found in Step 4.   
+**_Step5._** Go to step 3 with the address found in Step 4.   
 
 
  An example code might be:   
@@ -158,15 +159,15 @@ First start by checking the entered value to see either the user entered a valid
 
 where **SEaddress** is a storage object:   
 
-> public class SEaddress   
->    {   
->        public UInt64 Resultv6 = UInt64.MinValue;   
->        public UInt64 Start = UInt64.MinValue;   
->        public UInt64 End = UInt64.MinValue;   
->        public int slash = 0;   
->        public int subnetslash = 0;   
->        public UInt64 subnetidx = UInt64.MinValue;   
->    }   
+>        public class SEaddress   
+>        {   
+>                public UInt64 Resultv6 = UInt64.MinValue;   
+>                public UInt64 Start = UInt64.MinValue;   
+>                public UInt64 End = UInt64.MinValue;   
+>                public int slash = 0;   
+>                public int subnetslash = 0;   
+>                public UInt64 subnetidx = UInt64.MinValue;   
+>        }   
 
  For the subnetting, we borrow the bits by using the second slider or track bar. Despite we can easily find our subnets, now another question is what is the index number of our subnet and how can we find the index number of it? i.e. is it 4th subnet, or 5th, or 6th, or which?
 
