@@ -174,7 +174,8 @@ where **SEaddress** is a storage object:
  The answer is **inside the address** itself and we can extract this index number from the address.
 
  Actually, using the second slider, i.e. borrowing the bits, we are creating the subnet index numbers, too. The interval between the two sliders has our subnet index number. For example, if we drag the first slider to /48 and the second slider to /52, it means that we borrow 4-bits and created 2^4=16 different subnets having index values from 0 to 15. So how can we handle finding the index value in our application?   
- A solution might be that we can copy the bits in this interval by means of testing the bits and then setting it into our index variable. For testing the bit we can perform the bitwise operation **(number &(1<< i ))**, where i is an integer to shift. If the result is different than zero, then the bit at that position is 1, otherwise it is zero. 
+ A solution might be that we can copy the bits in this interval by means of testing the bits and then setting it into our index variable. For testing the bit we can perform the bitwise operation   
+**(number &(1<< i ))**, where i is an integer to shift. If the result is different than zero, then the bit at that position is 1, otherwise it is zero. 
 
  The code might be like:   
 
