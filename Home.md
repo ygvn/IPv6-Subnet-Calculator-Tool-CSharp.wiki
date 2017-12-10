@@ -9,8 +9,8 @@ By Yucel Guven, (c) 2010-2018
 We are in the transition phase from IPv4 to IPv6 addressing structure, and I believe that the network engineers should easily plan their IPv6 addressing /subnetting infrastructure without any error. 
 
  In this article I tried to explain how IPv6 subnetting works by giving examples. I also wrote and distributed an IPv6 Subnet Calculator / Tool application using Visual C# 2013 Express based on .NET 4 Framework.
- It lets you plan/subnet your assigned address for all 128 bits. This application requires _no installation and does not modify any registry or create any file_.   
-I distributed the application in the hope that it will be useful for your subnet calculations. I will be continuously developing the software, so please don't hesitate to comment/inform for any bugs or new feature suggestions.   
+ It lets you plan/subnet your assigned address for all 128 bits.   
+This application requires _no installation and does not modify any registry or create any file_. I distributed the application in the hope that it will be useful for your subnet calculations. I will be continuously developing the software, so please don't hesitate to comment/inform for any bugs or new feature suggestions.   
 
 # 1. How does '/' (slash or prefix-length notation) works with IPv6?
 The '/' indicates the bits which are fixed for your subnetwork. Fixed means that you do not have any control on these bits, you must not change them ( I like to call them **"don't touch only watch bits"**). IPv6 address is 128 bits long and your network/organization is assigned "128 minus /prefix-lengthValue" and these are the bits given to your control. You can do your subnetting with these bits and assign addresses to your computer/car/mobile/etc.
