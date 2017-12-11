@@ -2,9 +2,10 @@
 # Subnetting with IPv6  - Part 1/2
 By Yucel Guven, (c) 2010-2018
 
-![Screenshot1](http://download-codeplex.sec.s-msft.com/Download?ProjectName=ipv6st&DownloadId=1588883)
-![S4.png](http://download-codeplex.sec.s-msft.com/Download?ProjectName=ipv6st&DownloadId=1600122)
-![S5.png](http://download-codeplex.sec.s-msft.com/Download?ProjectName=ipv6st&DownloadId=1600123)
+![Screenshot1](https://raw.githubusercontent.com/ygvn/IPv6-Subnet-Calculator-Tool-CSharp/master/Screenshot1.png)   
+![S4.png](https://raw.githubusercontent.com/ygvn/IPv6-Subnet-Calculator-Tool-CSharp/master/S4.png)   
+![S5.png](https://raw.githubusercontent.com/ygvn/IPv6-Subnet-Calculator-Tool-CSharp/master/S5.png)   
+
 # Introduction
 We are in the transition phase of our networks' addressing structure from IPv4 to IPv6, and I believe that the network engineers should easily plan their IPv6 addressing /subnetting infrastructure without any error. 
 
