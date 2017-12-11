@@ -6,7 +6,7 @@ By Yucel Guven, (c) 2010-2018
 ![S4.png](http://download-codeplex.sec.s-msft.com/Download?ProjectName=ipv6st&DownloadId=1600122)
 ![S5.png](http://download-codeplex.sec.s-msft.com/Download?ProjectName=ipv6st&DownloadId=1600123)
 # Introduction
-We are in the transition phase from IPv4 to IPv6 addressing structure, and I believe that the network engineers should easily plan their IPv6 addressing /subnetting infrastructure without any error. 
+We are in the transition phase of our networks' addressing structure from IPv4 to IPv6, and I believe that the network engineers should easily plan their IPv6 addressing /subnetting infrastructure without any error. 
 
  In this article I tried to explain how IPv6 subnetting works by giving examples. I also wrote and distributed an IPv6 Subnet Calculator / Tool application using Visual C# 2013 Express based on .NET 4 Framework.
  It lets you plan/subnet your assigned address for all 128 bits.   
