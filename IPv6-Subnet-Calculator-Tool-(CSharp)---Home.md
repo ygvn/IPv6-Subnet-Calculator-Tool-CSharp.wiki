@@ -112,7 +112,7 @@ First of all, your customers will have mask of `'/50'` which is all 50 bits **'s
 
 # 4. Idea of Parent (or root) prefix
 
-When you apply to your service provider (or RIPE, ARIN, APNIC, LACNIC, etc.) for an IPv6 prefix range, they will assign a prefix for you with '/xy' prefix-length. For example, assume that `'2001:db8:1234::/48'` was assigned for your network infrastructure. In this case, `'2001:db8:1234::/48'` will be your parent (or root) prefix since all your sub-assignments must be created under your parent prefix. It is similar to the parent (root) node of a tree data structure – similarly used in our internet DNS system.
+When you apply to your service provider (or ARIN, RIPE, APNIC, LACNIC, etc.) for an IPv6 prefix range, they will assign a prefix for you with '/xy' prefix-length. For example, assume that `'2001:db8:1234::/48'` was assigned for your network infrastructure. In this case, `'2001:db8:1234::/48'` will be your parent (or root) prefix since all your sub-assignments must be created under your parent prefix. It is similar to the parent (root) node of a tree data structure – similarly used in our internet DNS system.
 
 In addition, when you create new subnet prefixes, each of them may also be called as 'parent (or root)'. We may say that it’s _similar_ to 'network address' of a subnet that we use in IPv4. But keep in mind that we don’t have network and broadcast address mechanisms in IPv6.
 
