@@ -1,28 +1,28 @@
 # IPv6 Subnet Calculator
 # Subnetting with IPv6  - Part 1/2
-By Yucel Guven, (c) 2010-2018
+By Yucel Guven, (c) 2010-2025
 
-![Screenshot1](https://raw.githubusercontent.com/ygvn/IPv6-Subnet-Calculator-Tool-CSharp/master/Screenshot1.png)   
+![Screenshot1](https://raw.githubusercontent.com/ygvn/IPv6-Subnet-Calculator-Tool-CSharp/master/S1.png)   
 
 # Introduction
 We are in the transition phase of our networks' addressing structure from IPv4 to IPv6, and I believe that the network engineers should easily plan their IPv6 addressing /subnetting infrastructure without any error. 
 
- In this article I tried to explain how IPv6 subnetting works by giving examples. I also wrote and distributed an IPv6 Subnet Calculator / Tool application using Visual C# 2013 Express based on .NET 4 Framework.
- It lets you plan/subnet your assigned address for all 128 bits.   
-This application requires _no installation and does not modify any registry or create any file_. I distributed the application in the hope that it will be useful for your subnet calculations. I will be continuously developing the software, so please don't hesitate to comment/inform for any bugs or new feature suggestions.   
+ In this article I tried to explain how IPv6 subnetting works by giving examples. I also wrote and distributed an IPv6 Subnet Calculator / Tool application using Microsoft Visual Studio C# 2022 based on .NET Framework.
+ It helps you plan/subnet your assigned address for all 128 bits.   
+This application _requires installation and does not modify any registry_. I distributed the application in the hope that it will be useful for your subnet calculations. I will be continuously developing the software, so please don't hesitate to comment/inform for any bugs or new feature suggestions.   
 
 # 1. How does '/' (slash or prefix-length notation) works with IPv6?
-The '/' indicates the bits which are fixed for your subnetwork. Fixed means that you do not have any control on these bits, you must not change them ( I like to call them **"don't touch only watch bits"**). IPv6 address is 128 bits long and your network/organization is assigned "128 minus /prefix-lengthValue" and these are the bits given to your control. You can do your subnetting with these bits and assign addresses to your computer/car/mobile/etc.
+The '/' indicates the bits which are fixed for your subnetwork. Fixed means that you do not have any control on these bits, you must not change them ( I like to call them **"don't touch only watch bits"**). IPv6 address is 128 bits long and your network/organization is assigned `"128 minus /prefix-lengthValue"` and these are the bits given to your control. You can do your subnetting with these bits and assign addresses to your computer/car/mobile/etc.
 
- For example, assume that the prefix `'2001:db8:1234::/48'` is assigned to your network by your service provider (or by [RIPE](http://www.ripe.net), [ARIN](http://www.arin.net), etc). In this case, /48 indicates that starting from the left-most bit up to and including the 48th bit, these bits are fixed and must not be changed (**don't touch only watch**). And the rest of the bits which have the length of `128 - 48 = 80bits` are given to your control.
+ For example, assume that the prefix `'2001:db8:1234::/48'` is assigned to your network by your service provider (or by [ARIN](http://www.arin.net), [RIPE](http://www.ripe.net), etc). In this case, /48 indicates that starting from the left-most bit up to and including the 48th bit, these bits are fixed and must not be changed (**don't touch only watch**). And the rest of the bits which have the length of `128 - 48 = 80bits` are given to your control.
 
  So, the importance of `'/prefix-length'` is that it indicates the boundary of your network. In other words, from which number your assigned network starts and at which number it ends.
 
 # 2. Finding IPv6 Start and End Addresses of our Subnet:
 If we have for example 192.168.3.0/24 subnet prefix, then 24 bits are fixed. You must not change these bits. And our netmask will be 255.255.255.0, we can do subnetting by using `32 - 24 = 8bits` by taking care of subnet and broadcast addresses, as we all know very well with our IPv4 experience. 
 
-## 2.1 Three useful Bitwise Operators: & , | , ~
-& (AND), | (OR), ~ (NOT or bit INVERTER) : We will use these three bitwise operators in our calculations. I think everybody is familiar -at least from university digital logic courses- and knows how they operate. I will not explain the details here again. You can search for 'bitwise operators' for further information.
+## 2.1 Three useful Bitwise Operators: `&` , `|` , `~`
+`& (AND)`, `| (OR)`, `~ (NOT or bit INVERTER)` : We will use these three bitwise operators in our calculations. I think everybody is familiar -at least from university digital logic courses- and knows how they operate. I will not explain the details here again. You can search for `'bitwise operators'` for further information.
 
  Now with our IPv6 subnet-prefix assigned, how can we find our subnets and starting and end addresses of it? We can easily calculate them with the help of these three logic operators as follows. I will try to demonstrate on both IPv4 and IPv6.
 
@@ -38,7 +38,7 @@ Finding End Address is to 'OR' your address with the inverted (NOT) mask which i
  This is our End Address, or as we call Broadcast address.
 
 **_With IPv6:_**  
- What is our mask if we have '/48'? Simply it is `ffff:ffff:ffff::` for which all 48 bits are 'set' or 'all one' starting from the left-most bits up to and including 48th bit. As you can see the evaluation way of the mask is exactly same as in IPv4. As for our IPv6 subnet prefix `'2001:db8:1234::/48'`, again same calculation method applies. It is also useful to remember that we always use 'hexadecimal' instead of decimal numbers for addressing since IPv6 is completely based on hexadecimal numbers. So,
+ What is our mask if we have '/48'? Simply it is `ffff:ffff:ffff::` for which all 48 bits are **'set'** or **'all one'** starting from the left-most bits up to and including 48th bit. As you can see the evaluation way of the mask is exactly same as in IPv4. As for our IPv6 subnet prefix `'2001:db8:1234::/48'`, again same calculation method applies. It is also useful to remember that we always use 'hexadecimal' instead of decimal numbers for addressing since IPv6 is completely based on hexadecimal numbers. So,
 
  Finding Start Address is to 'AND' the address with your mask which is:  
  `( 2001:db8:1234:: ) & ( ffff:ffff:ffff:: ) = 2001:db8:1234::`  
@@ -71,10 +71,10 @@ As we know, our first prefix-length indicates our fixed bits and we can borrow b
 
 
  By borrowing 2 bits, we can have 2^2=4 unique subnets, which are:   
-> `1. 0010 0000 0000 0001 : 0000 1101 1011 1000 : 0001 0010 0011 0100 : `00`00 0000 ...(the rest zeros)`   
-> `2. 0010 0000 0000 0001 : 0000 1101 1011 1000 : 0001 0010 0011 0100 : `01`00 0000 ...(the rest zeros)`   
-> `3. 0010 0000 0000 0001 : 0000 1101 1011 1000 : 0001 0010 0011 0100 : `10`00 0000 ...(the rest zeros)`   
-> `4. 0010 0000 0000 0001 : 0000 1101 1011 1000 : 0001 0010 0011 0100 : `11`00 0000 ...(the rest zeros)`   
+> `1. 0010 0000 0000 0001 : 0000 1101 1011 1000 : 0001 0010 0011 0100 : `**00**`00 0000 ...(the rest zeros)`   
+> `2. 0010 0000 0000 0001 : 0000 1101 1011 1000 : 0001 0010 0011 0100 : `**01**`00 0000 ...(the rest zeros)`   
+> `3. 0010 0000 0000 0001 : 0000 1101 1011 1000 : 0001 0010 0011 0100 : `**10**`00 0000 ...(the rest zeros)`   
+> `4. 0010 0000 0000 0001 : 0000 1101 1011 1000 : 0001 0010 0011 0100 : `**11**`00 0000 ...(the rest zeros)`   
 
 Let's convert these numbers back into hexadecimal and see the result:   
 > `1. 2001:db8:1234:0000::/50 (First subnet) `   
@@ -110,6 +110,30 @@ First of all, your customers will have mask of `'/50'` which is all 50 bits **'s
 
  Notice that each of the subnet-prefixes can also be used again to perform subnetting. For example 4th customer may use the subnet-prefix `'2001:db8:1234:d000::/50'` to do subnetting by borrowing bits again say from /50 to /54, according to their needs of course.
 
+# 4. Idea of Parent (or root) prefix
+
+When you apply to your service provider (or RIPE, ARIN, APNIC, LACNIC, etc.) for an IPv6 prefix range, they will assign a prefix for you with '/xy' prefix-length. For example, assume that `'2001:db8:1234::/48'` was assigned for your network infrastructure. In this case, `'2001:db8:1234::/48'` will be your parent (or root) prefix since all your sub-assignments must be created under your parent prefix. It is similar to the parent (root) node of a tree data structure – similarly used in our internet DNS system.
+
+In addition, when you create new subnet prefixes, each of them may also be called as 'parent (or root)'. We may say that it’s _similar_ to 'network address' of a subnet that we use in IPv4. But keep in mind that we don’t have network and broadcast address mechanisms in IPv6.
+
+Let’s give an example: Assume that you have the prefix `'2001:db8:1234:4000::/50'` and created 4 new sub-prefixes by borrowing **2 bits** (similar to subnetting example above), which are:
+
+> `p0> 2001:db8:1234:4000::/52`   
+> `p1> 2001:db8:1234:5000::/52`   
+> `p2> 2001:db8:1234:6000::/52`   
+> `p3> 2001:db8:1234:7000::/52`   
+
+Here we can say that `'2001:db8:1234:4000::/50'` is the parent of the four prefixes above.
+
+> `(Parent or root prefix)`   
+> `2001:db8:1234:4000::/50     (Child prefixes)`   
+> `                     \__ 2001:db8:1234:4000::/52`   
+> `                      |_ 2001:db8:1234:5000::/52`   
+> `                      |_ 2001:db8:1234:6000::/52`   
+> `                      |_ 2001:db8:1234:7000::/52`   
+
+Notice that each child prefix may also be a parent prefix. When you use the application, the prefix (first trackbar) value will define the parent prefix. If you use database with the application, parent prefixes are automatically inserted into the database as equal prefix and parent prefix values.
+
 # Summary   
 In order to find the starting and end address of your subnet, you only need to know IPv6 address and prefix-length value. Remember these bitwise operations (which are also valid for IPv4):   
 
@@ -136,12 +160,12 @@ The function **_FormalizeAddress()_** gets a valid IPv6 address as string, inser
  Very easy and simple way of achieving this is to get the end address, and increment by one which gives the start address of the adjacent subnet address. By using this start address, find the end address, then increment by one which will give the second adjacent subnet address, and so on. As you notice we are now able to move or walk through the subnet address spaces with this algorithm.
 
  An iterative procedure to obtain the adjacent subnet addresses might be:   
-**_Step1._** Get the IPv6 address   
-**_Step2._** Find the subnet start address   
-**_Step3._** Find the subnet end address   
-**_Step4._** Increment the subnet end address by one   
- The start address of the next subnet obtained.   
-**_Step5._** Go to step 3 with the address found in Step 4.   
+> **_Step1._** Get the IPv6 address   
+> **_Step2._** Find the subnet start address   
+> **_Step3._** Find the subnet end address   
+> **_Step4._** Increment the subnet end address by one   
+>  The start address of the next subnet obtained.   
+> **_Step5._** Go to step 3 with the address found in Step 4.   
 
 
  An example code might be:   
